@@ -1,0 +1,544 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f5f7fb;
+    color: #172033;
+}
+
+
+/* NAVBAR */
+
+.navbar {
+    background: #111827;
+    color: white;
+
+    padding: 18px 7%;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+}
+
+.navbar h2 {
+    margin: 0;
+}
+
+.navbar p {
+    margin: 4px 0 0;
+
+    color: #aeb7c7;
+
+    font-size: 13px;
+}
+
+
+nav {
+    display: flex;
+
+    gap: 10px;
+}
+
+nav button {
+    border: none;
+
+    padding: 10px 16px;
+
+    border-radius: 8px;
+
+    background: #263246;
+
+    color: white;
+
+    cursor: pointer;
+}
+
+nav button:hover {
+    background: #37465e;
+}
+
+
+/* CONTAINER */
+
+.container {
+    width: 86%;
+
+    max-width: 1200px;
+
+    margin: 30px auto;
+}
+
+
+/* HERO */
+
+.hero {
+    background: linear-gradient(
+        135deg,
+        #172033,
+        #263b58
+    );
+
+    color: white;
+
+    border-radius: 20px;
+
+    padding: 45px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+}
+
+.hero span {
+    font-size: 12px;
+
+    letter-spacing: 2px;
+
+    color: #9fb5d5;
+}
+
+.hero h1 {
+    font-size: 44px;
+
+    line-height: 1.1;
+
+    margin: 12px 0;
+}
+
+.hero p {
+    color: #cbd5e1;
+
+    max-width: 600px;
+
+    font-size: 17px;
+}
+
+.hero-icon {
+    font-size: 100px;
+}
+
+
+/* SECTION */
+
+.section-header {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin: 30px 0 18px;
+}
+
+.section-header input {
+    padding: 12px 16px;
+
+    border: 1px solid #d7dce5;
+
+    border-radius: 8px;
+}
+
+
+/* FOOD GRID */
+
+.food-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            auto-fit,
+            minmax(220px, 1fr)
+        );
+
+    gap: 18px;
+}
+
+
+.food-card {
+    background: white;
+
+    padding: 20px;
+
+    border-radius: 15px;
+
+    border: 1px solid #e2e7ef;
+
+    transition: 0.2s;
+}
+
+.food-card:hover {
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 8px 25px
+        rgba(0,0,0,0.08);
+}
+
+.food-image {
+    font-size: 48px;
+
+    margin-bottom: 15px;
+}
+
+.food-card small {
+    color: #788397;
+
+    text-transform: uppercase;
+
+    font-size: 11px;
+}
+
+.food-card h3 {
+    margin: 8px 0 18px;
+}
+
+.food-bottom {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+}
+
+.food-bottom button {
+    background: #111827;
+
+    color: white;
+
+    border: none;
+
+    padding: 10px 15px;
+
+    border-radius: 8px;
+
+    cursor: pointer;
+}
+
+
+/* CART */
+
+.cart {
+    background: white;
+
+    margin-top: 30px;
+
+    padding: 25px;
+
+    border-radius: 15px;
+
+    border: 1px solid #e2e7ef;
+}
+
+.cart-item {
+    display: grid;
+
+    grid-template-columns:
+        1fr
+        auto
+        auto;
+
+    gap: 20px;
+
+    padding: 13px 0;
+
+    border-bottom: 1px solid #edf0f5;
+}
+
+.cart-item button {
+    background: none;
+
+    border: none;
+
+    color: #c0392b;
+
+    cursor: pointer;
+}
+
+.name-input {
+    padding: 12px;
+
+    width: 100%;
+
+    border: 1px solid #d7dce5;
+
+    border-radius: 8px;
+
+    margin: 10px 0;
+}
+
+.checkout {
+    display: flex;
+
+    justify-content: flex-end;
+
+    gap: 20px;
+
+    align-items: center;
+
+    margin-top: 15px;
+}
+
+.primary {
+    background: #111827;
+
+    color: white;
+
+    border: none;
+
+    padding: 12px 20px;
+
+    border-radius: 8px;
+
+    cursor: pointer;
+}
+
+
+/* MESSAGE */
+
+.message {
+    background: #fff2cc;
+
+    padding: 14px;
+
+    border-radius: 8px;
+
+    margin-bottom: 20px;
+}
+
+
+/* SUCCESS */
+
+.success {
+    background: #e8f7ed;
+
+    border: 1px solid #b7e0c2;
+
+    padding: 25px;
+
+    border-radius: 15px;
+
+    margin: 20px 0;
+}
+
+.token {
+    font-size: 42px;
+
+    font-weight: bold;
+
+    margin: 10px 0;
+}
+
+
+/* ORDERS */
+
+.orders {
+    display: grid;
+
+    gap: 12px;
+}
+
+.order {
+    background: white;
+
+    padding: 20px;
+
+    border-radius: 13px;
+
+    border: 1px solid #e2e7ef;
+
+    display: grid;
+
+    grid-template-columns:
+        1fr
+        1fr
+        auto;
+
+    align-items: center;
+}
+
+
+/* STATUS */
+
+.status {
+    display: inline-block;
+
+    padding: 7px 12px;
+
+    border-radius: 20px;
+
+    font-size: 12px;
+
+    font-weight: bold;
+}
+
+.status.pending {
+    background: #fff2d5;
+
+    color: #956000;
+}
+
+.status.preparing {
+    background: #e5efff;
+
+    color: #245a9b;
+}
+
+.status.ready {
+    background: #e6f6eb;
+
+    color: #24743e;
+}
+
+.status.completed {
+    background: #dff7e7;
+
+    color: #18723a;
+}
+
+.status.cancelled {
+    background: #fde7e7;
+
+    color: #a52222;
+}
+
+
+/* ADMIN */
+
+.stats {
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            5,
+            1fr
+        );
+
+    gap: 15px;
+
+    margin: 25px 0;
+}
+
+.stats div {
+    background: white;
+
+    padding: 20px;
+
+    border-radius: 13px;
+
+    border: 1px solid #e2e7ef;
+}
+
+.stats span {
+    display: block;
+
+    color: #788397;
+
+    font-size: 12px;
+}
+
+.stats strong {
+    display: block;
+
+    font-size: 28px;
+
+    margin-top: 8px;
+}
+
+
+.admin-orders {
+    background: white;
+
+    padding: 22px;
+
+    border-radius: 15px;
+
+    border: 1px solid #e2e7ef;
+}
+
+.admin-order {
+    display: grid;
+
+    grid-template-columns:
+        1fr
+        1.5fr
+        1fr
+        1fr
+        1.2fr;
+
+    gap: 15px;
+
+    align-items: center;
+
+    padding: 15px 5px;
+
+    border-bottom: 1px solid #edf0f5;
+}
+
+.admin-order select {
+    padding: 8px;
+
+    border-radius: 7px;
+
+    border: 1px solid #d7dce5;
+}
+
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+
+    padding: 30px;
+
+    color: #8792a5;
+
+    font-size: 13px;
+}
+
+
+/* RESPONSIVE */
+
+@media(max-width: 800px) {
+
+    .navbar {
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 15px;
+    }
+
+    .hero {
+        padding: 30px;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .hero-icon {
+        display: none;
+    }
+
+    .stats {
+        grid-template-columns:
+            repeat(
+                2,
+                1fr
+            );
+    }
+
+    .admin-order {
+        grid-template-columns:
+            1fr
+            1fr;
+    }
+
+}

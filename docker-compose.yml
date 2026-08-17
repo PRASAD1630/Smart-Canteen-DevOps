@@ -1,0 +1,32 @@
+services:
+
+  backend:
+    build: ./backend
+
+    container_name: smart-canteen-backend
+
+    ports:
+      - "5000:5000"
+
+    volumes:
+      - canteen_data:/app
+
+
+  frontend:
+    build: ./frontend
+
+    container_name: smart-canteen-frontend
+
+    ports:
+      - "5173:5173"
+
+    environment:
+      - VITE_API_URL=http://localhost:5000/api
+
+    depends_on:
+      - backend
+
+
+volumes:
+
+  canteen_data:
