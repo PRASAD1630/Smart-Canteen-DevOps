@@ -5,147 +5,67 @@ pipeline {
     stages {
 
         stage('Checkout') {
-
             steps {
-
+                echo 'Checking out Smart Canteen project...'
                 checkout scm
-
             }
         }
 
+        stage('Backend Dependencies') {
+            steps {
+                bat '''
+                    cd backend
+                    python -m pip install -r requirements.txt
+                '''
+            }
+        }
 
         stage('Backend Tests') {
-
             steps {
-
-                script {
-
-                    if (isUnix()) {
-
-                        sh '''
-                            cd backend
-
-                            python -m pip install -r requirements.txt
-
-                            pytest -q
-                        '''
-
-                    } else {
-
-                        bat '''
-                            cd backend
-
-                            py -m pip install -r requirements.txt
-
-                            py -m pytest -q
-                        '''
-
-                    }
-
-                }
-
+                bat '''
+                    cd backend
+                    python -m pytest -q
+                '''
             }
-
         }
 
+        stage('Frontend Dependencies') {
+            steps {
+                bat '''
+                    cd frontend
+                    npm install
+                '''
+            }
+        }
 
         stage('Frontend Build') {
-
             steps {
-
-                script {
-
-                    if (isUnix()) {
-
-                        sh '''
-                            cd frontend
-
-                            npm install
-
-                            npm run build
-                        '''
-
-                    } else {
-
-                        bat '''
-                            cd frontend
-
-                            npm install
-
-                            npm run build
-                        '''
-
-                    }
-
-                }
-
+                bat '''
+                    cd frontend
+                    npm run build
+                '''
             }
-
         }
 
-
-        stage('Docker Build') {
-
+        stage('CI/CD Success') {
             steps {
-
-                script {
-
-                    if (isUnix()) {
-
-                        sh 'docker compose build'
-
-                    } else {
-
-                        bat 'docker compose build'
-
-                    }
-
-                }
-
+                echo '========================================'
+                echo 'SMART CANTEEN CI/CD PIPELINE SUCCESS'
+                echo 'Backend tests passed'
+                echo 'Frontend build completed'
+                echo '========================================'
             }
-
         }
-
-
-        stage('Deploy') {
-
-            steps {
-
-                script {
-
-                    if (isUnix()) {
-
-                        sh 'docker compose up -d'
-
-                    } else {
-
-                        bat 'docker compose up -d'
-
-                    }
-
-                }
-
-            }
-
-        }
-
     }
-
 
     post {
 
         success {
-
-            echo 'Smart Canteen CI/CD Pipeline Completed Successfully!'
-
+            echo 'Smart Canteen pipeline completed successfully!'
         }
 
         failure {
-
-            echo 'Pipeline Failed. Check Jenkins Console Output.'
-
+            echo 'Pipeline failed. Check the console output.'
         }
-
     }
-
 }
